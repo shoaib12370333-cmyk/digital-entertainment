@@ -5,3 +5,8 @@ dist
 .env.*
 !.env.example
 *.log
+
+# never commit app signing keys
+*.keystore
+*.jks
+signing-key-info.txt

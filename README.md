@@ -85,10 +85,7 @@ Visitors and the admin can attach with the paperclip button, by pasting a screen
 The site can be installed like an app (`public/manifest.webmanifest`, `public/sw.js`, 777 icons). The home page shows an **Install app** button.
 
 - **iPhone / iPad:** there is no app file. The button explains Share > Add to Home Screen. Give each game an **iPhone link** in Admin > Games, because Android `.apk` files do not install on iPhone.
-- **Android:** the same button installs the site from the browser. To hand out a real **APK file** as well:
-  1. Deploy first, then open <https://www.pwabuilder.com>, enter your live address and choose to package it for **Android**.
-  2. Download the package. It holds a signed `.apk`, the signing key (keep it safe: you need the same key for updates) and `assetlinks.json`.
-  3. Put `assetlinks.json` at `public/.well-known/assetlinks.json` and redeploy, so the app opens full screen without a browser bar.
-  4. Host the `.apk` somewhere and paste its address in **Admin > Settings > Mobile app**.
+- **Android:** the button downloads `public/digital-entertainment.apk` (package `shop.digitalentertainment.app`, built with <https://www.pwabuilder.com>). The app is a window onto the live site, so website changes show up without a new APK. `public/.well-known/assetlinks.json` lets it open full screen. Change or clear the link in **Admin > Settings > Mobile app**.
+- **Signing key:** `signing.keystore` and `signing-key-info.txt` came with the APK. Keep copies somewhere safe and **never commit them** (this folder ignores them). Without the same key you cannot publish an update that installs over the old app.
 
 App stores restrict real-money gaming apps and ask for licences, so share the APK from your own site.

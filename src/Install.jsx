@@ -24,7 +24,7 @@ export default function InstallButton({ apkLink, className = "btn btn-ghost btn-
 
   if (/Android/i.test(navigator.userAgent) && apkLink) {
     return (
-      <a className={className} href={apkLink} rel="noopener noreferrer">
+      <a className={className} href={apkLink} download rel="noopener noreferrer">
         <Icon name="download" size={18} /> Download app (APK)
       </a>
     );

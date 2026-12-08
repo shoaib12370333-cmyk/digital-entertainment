@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "shop.digitalentertainment.app",
+        "sha256_cert_fingerprints": ["91:53:0C:51:72:23:FA:73:E2:ED:D5:E6:1C:F2:0D:33:B7:9E:B9:27:40:1F:8A:4C:2D:B0:39:01:65:E5:0E:E6"]
+      }
+    }]

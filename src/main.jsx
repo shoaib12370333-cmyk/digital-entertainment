@@ -4,6 +4,16 @@ import { BrowserRouter } from "react-router-dom";
 import { firebaseConfigured } from "./firebase.js";
 import App from "./App.jsx";
 
+// Android and desktop browsers offer to install the site as an app. Keep the offer until the Install button asks for it.
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  window.deInstallPrompt = event;
+  window.dispatchEvent(new Event("de-install-ready"));
+});
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+}
+
 function SetupNotice() {
   return (
     <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 24, background: "#030504", color: "#ecfff2", fontFamily: "system-ui, sans-serif" }}>

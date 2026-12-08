@@ -79,3 +79,16 @@ Visitors and the admin can attach with the paperclip button, by pasting a screen
 - **Files** are limited to **PDF, Word (.docx), Excel (.xlsx), CSV and plain text, up to 500 KB each**. The type is decided by the file extension and the first bytes of the file must match it, so an `.exe` renamed to `.pdf` is refused. Old `.doc`/`.xls` (macros), archives, scripts and programs cannot be sent. Files are stored in `digitalEntertainment_chats/{uid}/files/{id}` and the page only ever offers them as a download, never opens them. Scan anything you download as usual, and be careful with formulas in CSV/Excel files from strangers.
 - Each attachment can take up to about 700 KB of Firestore storage and the rules cannot limit how many a visitor sends. Turn on **Firebase App Check** (Build > App Check), set a billing alert, and delete old conversations from the Live Chat tab when you no longer need them (this also deletes their pictures and files). Optional: Authentication > Settings > clear anonymous accounts automatically.
 - **Re-publish `firestore.rules`** after every update to this project. Without the current rules, sending a picture or file is denied.
+
+## Mobile app (iPhone and Android)
+
+The site can be installed like an app (`public/manifest.webmanifest`, `public/sw.js`, 777 icons). The home page shows an **Install app** button.
+
+- **iPhone / iPad:** there is no app file. The button explains Share > Add to Home Screen. Give each game an **iPhone link** in Admin > Games, because Android `.apk` files do not install on iPhone.
+- **Android:** the same button installs the site from the browser. To hand out a real **APK file** as well:
+  1. Deploy first, then open <https://www.pwabuilder.com>, enter your live address and choose to package it for **Android**.
+  2. Download the package. It holds a signed `.apk`, the signing key (keep it safe: you need the same key for updates) and `assetlinks.json`.
+  3. Put `assetlinks.json` at `public/.well-known/assetlinks.json` and redeploy, so the app opens full screen without a browser bar.
+  4. Host the `.apk` somewhere and paste its address in **Admin > Settings > Mobile app**.
+
+App stores restrict real-money gaming apps and ask for licences, so share the APK from your own site.

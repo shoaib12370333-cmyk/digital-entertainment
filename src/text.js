@@ -11,6 +11,7 @@ export const DEFAULT_SETTINGS = {
   cashoutMetaLink: "",
   chatAway: false, // shows a "we are away" notice in the chat window
   chatAwayText: "We are offline right now. Leave your message and we will reply as soon as we are back.",
+  apkLink: "", // Android app file; empty = the browser's own install option
   chatEnabled: false, // stays off until the Firebase chat setup in the README is done
   cashoutMessageTemplate: "Hello, I would like to request a cash-out.\n\nGame: {game}\nGame Username: {username}\nCash-Out Amount: ${amount}\nPayment Method: {method}\nPayment Details: {details}\nRequest ID: {requestId}",
 };

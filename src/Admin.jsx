@@ -86,6 +86,7 @@ function Dropzone({ value, onChange, square = false, label = "Click to upload an
 function GameForm({ initial, onSave, onCancel }) {
   const [name, setName] = useState(initial ? initial.name : "");
   const [downloadLink, setDownloadLink] = useState(initial ? initial.downloadLink : "");
+  const [iosLink, setIosLink] = useState(initial ? (initial.iosLink || "") : "");
   const [flyer, setFlyer] = useState(initial ? initial.flyer : "");
   const [badge, setBadge] = useState(initial ? (initial.badge || "") : "");
   const [order, setOrder] = useState(initial && initial.order != null && initial.order !== 9999 ? String(initial.order) : "");
@@ -100,6 +101,7 @@ function GameForm({ initial, onSave, onCancel }) {
       id: initial ? initial.id : uid(),
       name: name.trim(),
       downloadLink: downloadLink.trim(),
+      iosLink: iosLink.trim(),
       flyer,
       badge: badge.trim(),
       order: order.trim() === "" ? 9999 : Number(order.trim()),
@@ -111,6 +113,7 @@ function GameForm({ initial, onSave, onCancel }) {
     <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <Field label="Game name" required><input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Free Fire" className="input" autoFocus /></Field>
       <Field label="Download link" required><input value={downloadLink} onChange={(e) => setDownloadLink(e.target.value)} placeholder="https://..." className="input" /></Field>
+      <Field label="iPhone link (optional)" hint="iPhone and iPad visitors get this link instead. Android .apk files do not install on iPhone."><input value={iosLink} onChange={(e) => setIosLink(e.target.value)} placeholder="https://..." className="input" /></Field>
       <div className="form-grid">
         <Field label="Badge (optional)"><input value={badge} onChange={(e) => setBadge(e.target.value)} placeholder="New, Popular, Hot" className="input" /></Field>
         <Field label="Position (optional)"><input value={order} onChange={(e) => setOrder(e.target.value.replace(/[^0-9]/g, ""))} placeholder="1 = first" className="input" inputMode="numeric" /></Field>
@@ -386,6 +389,7 @@ function SettingsEditor({ settings, setSettings }) {
     paymentsEnabled: s.paymentsEnabled !== false,
     cashoutEnabled: s.cashoutEnabled !== false,
     cashoutMetaLink: s.cashoutMetaLink || "",
+    apkLink: s.apkLink || "",
     chatEnabled: !!s.chatEnabled,
     chatAvatars: Array.isArray(s.chatAvatars) ? s.chatAvatars : [],
     chatAway: !!s.chatAway,
@@ -407,6 +411,7 @@ function SettingsEditor({ settings, setSettings }) {
       paymentsEnabled: d.paymentsEnabled,
       cashoutEnabled: d.cashoutEnabled,
       cashoutMetaLink: d.cashoutMetaLink.trim(),
+      apkLink: d.apkLink.trim(),
       chatEnabled: d.chatEnabled,
       chatAvatars: d.chatAvatars,
       chatAway: d.chatAway,
@@ -452,6 +457,11 @@ function SettingsEditor({ settings, setSettings }) {
       <div className="card card-pad">
         <div className="panel-head"><div><h3>Payments</h3><p>The payment methods themselves are managed in the Payment methods tab.</p></div></div>
         <Toggle k="paymentsEnabled" title="Show the Payments page" desc="When off, the Payments link disappears from the menu and footer and the page shows a closed notice." />
+      </div>
+
+      <div className="card card-pad">
+        <div className="panel-head"><div><h3>Mobile app</h3><p>iPhone visitors are shown how to add the site to their home screen.</p></div></div>
+        <Field label="Android app (APK) link" className="full" hint="If set, Android visitors get a Download app (APK) button. Leave blank to offer the browser's own Install option."><input value={d.apkLink} onChange={set("apkLink")} placeholder="https://.../app.apk" className="input" /></Field>
       </div>
 
       <div className="card card-pad">

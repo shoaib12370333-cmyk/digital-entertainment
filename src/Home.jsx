@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { incrementCounter } from "./firebase.js";
 import { useText } from "./text.js";
+import InstallButton, { isIOS } from "./Install.jsx";
 import { Icon, Reveal, CountUp, SectionHead, Crest } from "./ui.jsx";
 
 /* Deterministic ember particles for the hero */
@@ -114,7 +115,7 @@ function JackpotScene() {
   );
 }
 
-function Hero({ gamesCount, paymentOptions, showPayments, cashoutOpen }) {
+function Hero({ gamesCount, paymentOptions, showPayments, cashoutOpen, apkLink }) {
   const t = useText();
   const ref = useRef(null);
 
@@ -149,6 +150,7 @@ function Hero({ gamesCount, paymentOptions, showPayments, cashoutOpen }) {
           <Link to="/cashout" className="btn btn-ghost btn-lg">
             {t.heroSecondaryBtn} <Icon name="arrow" size={18} className="arrow" />
           </Link>
+          <InstallButton apkLink={apkLink} />
         </div>
       </div>
       <div className="hero-stats" style={{ gridTemplateColumns: `repeat(${showPayments ? 3 : 2}, 1fr)` }}>
@@ -236,7 +238,7 @@ function GameCard({ game, metaLink, messengerUsername }) {
         <h3 className="game-title">{game.name}</h3>
         <div className="game-actions">
           <a
-            href={game.downloadLink || "#"}
+            href={(isIOS() && game.iosLink) || game.downloadLink || "#"}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => incrementCounter("game_" + game.id)}
@@ -299,7 +301,7 @@ export default function HomePage({ games, payments, settings }) {
 
   return (
     <div className="container page">
-      <Hero gamesCount={games.length} paymentOptions={payments.length} showPayments={showPayments} cashoutOpen={settings.cashoutEnabled !== false} />
+      <Hero gamesCount={games.length} paymentOptions={payments.length} showPayments={showPayments} cashoutOpen={settings.cashoutEnabled !== false} apkLink={settings.apkLink} />
       <Marquee names={sorted.map((g) => g.name)} />
 
       <section id="games" style={{ marginTop: 90, scrollMarginTop: 90 }}>
